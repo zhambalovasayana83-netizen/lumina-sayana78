@@ -21,8 +21,6 @@
         body.dark-theme { 
             --bg: #1c1819; --text: #f0e6e7; --card-bg: #262122; --header-bg: #1c1819; --shadow: rgba(0, 0, 0, 0.3); --border: #3a3234; 
         }
-
-        /* === РЕЖИМ ВЫСОКОЙ КОНТРАСТНОСТИ === */
         body.high-contrast {
             --bg: #000000; --text: #ffffff; --card-bg: #000000; --header-bg: #000000;
             --primary: #ffff00; --primary-hover: #cccc00; --border: #ffff00; --shadow: none;
@@ -147,26 +145,12 @@
         .modal-content { background: var(--card-bg); padding: 30px; border-radius: 15px; width: 90%; max-width: 400px; position: relative; max-height: 80vh; overflow-y: auto; }
         .close-btn { position: absolute; top: 10px; right: 15px; font-size: 30px; cursor: pointer; color: var(--text); }
         
-        /* Стили для списков в модалках */
         #fav-list, #cart-list { list-style: none; margin-top: 20px; }
         #fav-list li, #cart-list li { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
         
-        /* Кнопка удаления (крестик) */
-        .remove-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            color: #e88a8a;
-            padding: 5px;
-            transition: transform 0.2s, color 0.2s;
-        }
-        .remove-btn:hover {
-            transform: scale(1.2);
-            color: #d9534f;
-        }
+        .remove-btn { background: none; border: none; cursor: pointer; font-size: 16px; color: #e88a8a; padding: 5px; transition: transform 0.2s, color 0.2s; }
+        .remove-btn:hover { transform: scale(1.2); color: #d9534f; }
 
-        /* === МОБИЛЬНАЯ ВЕРСИЯ === */
         @media (max-width: 900px) {
             .header { flex-direction: column; gap: 15px; text-align: center; }
             .nav-actions { width: 100%; justify-content: center; flex-wrap: wrap; }
@@ -262,8 +246,8 @@
                     <p data-i18n="about_p1">Мы создаем украшения, которые становятся частью вашей истории. Наша мастерская работает с 2018 года. Мы используем только натуральные камни и серебро 925 пробы.</p>
                     <p data-i18n="about_p2">Каждое изделие проходит ручную обработку. Мы не делаем масс-маркет — мы создаем уникальные вещи с душой.</p>
                 </div>
-                <!-- ИСПРАВЛЕНО: Убрана папка images/ -->
-                <img src="uiwber.jpg" alt="О мастерской" class="about-img" onerror="this.src='https://via.placeholder.com/600x400?text=Photo+Not+Found'">
+                <!-- Временная ссылка на картинку из интернета для блока О нас -->
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=600&auto=format&fit=crop" alt="О мастерской" class="about-img">
             </div>
         </section>
 
@@ -429,12 +413,13 @@
                 }
             };
 
-            // === ИСПРАВЛЕНО: Убрана папка images/ из всех путей ===
+            // === ТОВАРЫ (ВРЕМЕННО ИСПОЛЬЗУЮТСЯ ССЫЛКИ ИЗ ИНТЕРНЕТА) ===
+            // Когда захотите вернуть свои фото, замените ссылки на "ring.jpg", "heik.jpg" и т.д.
             const products = [
-                { id: 1, name: {ru: "Серьги 'Аметист'", en: "Amethyst Earrings"}, price: 4500, material: {ru: "Серебро, аметист", en: "Silver, amethyst"}, category: "stone", img: "ring.jpg" },
-                { id: 2, name: {ru: "Колье 'Лазурит'", en: "Lapis Lazuli Necklace"}, price: 6200, material: {ru: "Серебро, лазурит", en: "Silver, lapis lazuli"}, category: "stone", img: "heik.jpg" },
-                { id: 3, name: {ru: "Браслет 'Малахит'", en: "Malachite Bracelet"}, price: 3800, material: {ru: "Медь, малахит", en: "Copper, malachite"}, category: "stone", img: "jeow.jpg" },
-                { id: 4, name: {ru: "Кольцо 'Роза'", en: "Rose Ring"}, price: 5000, material: {ru: "Серебро 925", en: "925 Silver"}, category: "silver", img: "uiwber.jpg" }
+                { id: 1, name: {ru: "Серьги 'Аметист'", en: "Amethyst Earrings"}, price: 4500, material: {ru: "Серебро, аметист", en: "Silver, amethyst"}, category: "stone", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=400&auto=format&fit=crop" },
+                { id: 2, name: {ru: "Колье 'Лазурит'", en: "Lapis Lazuli Necklace"}, price: 6200, material: {ru: "Серебро, лазурит", en: "Silver, lapis lazuli"}, category: "stone", img: "https://images.unsplash.com/photo-1599643478514-4a4204b4d5b2?q=80&w=400&auto=format&fit=crop" },
+                { id: 3, name: {ru: "Браслет 'Малахит'", en: "Malachite Bracelet"}, price: 3800, material: {ru: "Медь, малахит", en: "Copper, malachite"}, category: "stone", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=400&auto=format&fit=crop" },
+                { id: 4, name: {ru: "Кольцо 'Роза'", en: "Rose Ring"}, price: 5000, material: {ru: "Серебро 925", en: "925 Silver"}, category: "silver", img: "https://images.unsplash.com/photo-1605100804763-247f67b2548e?q=80&w=400&auto=format&fit=crop" }
             ];
 
             let currentLang = localStorage.getItem('lang') || 'ru';
@@ -525,6 +510,7 @@
                 const filtered = products.filter(p => currentFilter === 'all' || p.category === currentFilter);
                 filtered.forEach(product => {
                     const isFav = favorites.includes(product.id);
+                    // Здесь тоже добавлен onerror на случай, если интернет пропадет
                     grid.innerHTML += `
                         <div class="card">
                             <div class="img-wrapper">
