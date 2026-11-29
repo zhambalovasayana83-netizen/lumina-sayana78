@@ -92,8 +92,8 @@
         .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
         .card { background: var(--card-bg); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px var(--shadow); transition: transform 0.3s; position: relative; display: flex; flex-direction: column; }
         .card:hover { transform: translateY(-5px); }
-        .img-wrapper { width: 100%; height: 250px; background: #f0f0f0; position: relative; overflow: hidden; }
-        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .img-wrapper { width: 100%; height: 250px; background: #f0f0f0; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; color: #999; font-size: 14px; text-align: center; }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
         
         .card-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
         .card-info h3 { font-size: 20px; margin-bottom: 8px; }
@@ -110,7 +110,9 @@
         .about-text { flex: 1; }
         .about-text h2 { text-align: left; margin-bottom: 20px; }
         .about-text p { margin-bottom: 15px; opacity: 0.8; }
-        .about-img { flex: 1; width: 50%; max-height: 400px; object-fit: cover; border-radius: 15px; box-shadow: 10px 10px 0px var(--primary); }
+        .about-img-wrapper { flex: 1; width: 50%; height: 400px; background: #f0f0f0; border-radius: 15px; box-shadow: 10px 10px 0px var(--primary); display: flex; justify-content: center; align-items: center; color: #999; overflow: hidden; position: relative; }
+        .about-img-wrapper img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        
         .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
         .feature-card { background: var(--card-bg); padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px var(--shadow); border-bottom: 3px solid var(--primary); }
 
@@ -161,7 +163,7 @@
             h2 { font-size: 26px; }
             .about-content { flex-direction: column; text-align: center; gap: 30px; }
             .about-text h2 { text-align: center; }
-            .about-img { width: 100%; box-shadow: 0px 10px 0px var(--primary); }
+            .about-img-wrapper { width: 100%; box-shadow: 0px 10px 0px var(--primary); }
             .subscribe-form { flex-direction: column; }
         }
     </style>
@@ -246,8 +248,10 @@
                     <p data-i18n="about_p1">Мы создаем украшения, которые становятся частью вашей истории. Наша мастерская работает с 2018 года. Мы используем только натуральные камни и серебро 925 пробы.</p>
                     <p data-i18n="about_p2">Каждое изделие проходит ручную обработку. Мы не делаем масс-маркет — мы создаем уникальные вещи с душой.</p>
                 </div>
-                <!-- Временная ссылка на картинку из интернета для блока О нас -->
-                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=600&auto=format&fit=crop" alt="О мастерской" class="about-img">
+                <div class="about-img-wrapper">
+                    <!-- Возвращаем ваш файл. Если его нет, покажется текст -->
+                    <img src="uiwber.jpg" alt="О мастерской" onerror="this.style.display='none'; this.parentElement.innerHTML='Фото отсутствует';">
+                </div>
             </div>
         </section>
 
@@ -413,13 +417,12 @@
                 }
             };
 
-            // === ТОВАРЫ (ВРЕМЕННО ИСПОЛЬЗУЮТСЯ ССЫЛКИ ИЗ ИНТЕРНЕТА) ===
-            // Когда захотите вернуть свои фото, замените ссылки на "ring.jpg", "heik.jpg" и т.д.
+            // === ТОВАРЫ (ВАШИ ЛОКАЛЬНЫЕ ФАЙЛЫ) ===
             const products = [
-                { id: 1, name: {ru: "Серьги 'Аметист'", en: "Amethyst Earrings"}, price: 4500, material: {ru: "Серебро, аметист", en: "Silver, amethyst"}, category: "stone", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=400&auto=format&fit=crop" },
-                { id: 2, name: {ru: "Колье 'Лазурит'", en: "Lapis Lazuli Necklace"}, price: 6200, material: {ru: "Серебро, лазурит", en: "Silver, lapis lazuli"}, category: "stone", img: "https://images.unsplash.com/photo-1599643478514-4a4204b4d5b2?q=80&w=400&auto=format&fit=crop" },
-                { id: 3, name: {ru: "Браслет 'Малахит'", en: "Malachite Bracelet"}, price: 3800, material: {ru: "Медь, малахит", en: "Copper, malachite"}, category: "stone", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=400&auto=format&fit=crop" },
-                { id: 4, name: {ru: "Кольцо 'Роза'", en: "Rose Ring"}, price: 5000, material: {ru: "Серебро 925", en: "925 Silver"}, category: "silver", img: "https://images.unsplash.com/photo-1605100804763-247f67b2548e?q=80&w=400&auto=format&fit=crop" }
+                { id: 1, name: {ru: "Серьги 'Аметист'", en: "Amethyst Earrings"}, price: 4500, material: {ru: "Серебро, аметист", en: "Silver, amethyst"}, category: "stone", img: "ring.jpg" },
+                { id: 2, name: {ru: "Колье 'Лазурит'", en: "Lapis Lazuli Necklace"}, price: 6200, material: {ru: "Серебро, лазурит", en: "Silver, lapis lazuli"}, category: "stone", img: "heik.jpg" },
+                { id: 3, name: {ru: "Браслет 'Малахит'", en: "Malachite Bracelet"}, price: 3800, material: {ru: "Медь, малахит", en: "Copper, malachite"}, category: "stone", img: "jeow.jpg" },
+                { id: 4, name: {ru: "Кольцо 'Роза'", en: "Rose Ring"}, price: 5000, material: {ru: "Серебро 925", en: "925 Silver"}, category: "silver", img: "uiwber.jpg" }
             ];
 
             let currentLang = localStorage.getItem('lang') || 'ru';
@@ -510,11 +513,11 @@
                 const filtered = products.filter(p => currentFilter === 'all' || p.category === currentFilter);
                 filtered.forEach(product => {
                     const isFav = favorites.includes(product.id);
-                    // Здесь тоже добавлен onerror на случай, если интернет пропадет
+                    // Если картинка не загрузится, скрипт спрячет её и покажет текст "Фото отсутствует"
                     grid.innerHTML += `
                         <div class="card">
                             <div class="img-wrapper">
-                                <img src="${product.img}" alt="${product.name[currentLang]}" onerror="this.src='https://via.placeholder.com/280x250/f0f0f0/888?text=Photo+Not+Found'">
+                                <img src="${product.img}" alt="${product.name[currentLang]}" onerror="this.style.display='none'; this.parentElement.innerHTML='Фото отсутствует';">
                             </div>
                             <button class="fav-btn" data-id="${product.id}">${isFav ? '❤️' : '🤍'}</button>
                             <div class="card-info">
